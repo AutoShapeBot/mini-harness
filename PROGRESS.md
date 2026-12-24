@@ -1,11 +1,11 @@
 # Armature · 项目档案（PROGRESS）
 
 > 这个文件随项目目录一起走：换了工作区，先读它 + `README.md` 就能接上全部上下文。
-> 最后更新：2026-12-24 22:35
+> 最后更新：2026-12-24 22:56
 
 ## 一句话
 
-边学边搭的 harness agent（`Agent = Model + Harness` 里那一层）。当前处于课程 **v0.1 = M0 + M1**：零依赖 TypeScript 核心 + 命令行入口，已用假模型验证 3/3 通过；**尚未用真实 DeepSeek key 实跑**（`.env` 还没建）。
+边学边搭的 harness agent（`Agent = Model + Harness` 里那一层）。当前处于课程 **v0.1 = M0 + M1**：零依赖 TypeScript 核心 + 命令行入口，已用假模型验证 3/3 通过；**尚未用真实 DeepSeek key 实跑**（`.env` 已从模板生成，占位 key 待填）。
 
 ## 已定决策（2026-12-24）
 
@@ -23,7 +23,7 @@
 - 日后备用候选（两轮调研存档）：
   - 路线一"绕开 harness、走结构/意象词"：**Armature**（雕塑/建筑骨架；GitHub 无 AI agent 占用；标语 *The frame that turns a model into an agent.*）、Halyard、Gantry、harness-from-scratch。马具/支架系英文名 2026 已被 agent 工具占满（bridle 444★、Stirrup 770★、reins 392★、paddock 179★、yoke 783★、easel 5.6k★、plinth 472★、binnacle 87★、HarnessKit 530★ 等）。
   - 路线二"不绕开 harness、表达愿景（逐步学习搭建 → 实用的 harness 系统）"：**Harness Works**（工坊 + it works；标语 *A practical agent harness, in the making.*；GitHub/npm 无同名）、Harness in the Making、Harness in Layers、Handbuilt Harness、Harness From Scratch（已有 50+ 同名/近名仓库）。
-- 状态：GitHub 仓库尚未创建；目前无重命名计划。
+- 状态：GitHub 仓库已创建并推送 v0.1 —— `https://github.com/AutoShapeBot/mini-harness`（public，`main`，最新提交 `f8fdb29`）；目前无重命名计划。
 
 ## 技术栈调研结论（2026-12 快照）
 
@@ -41,7 +41,7 @@ mini-harness/
 ├─ PROGRESS.md            本文件：状态 / 决策 / 待办 / 迁移说明
 ├─ package.json           scripts: chat / run / test
 ├─ .env.example           → 复制为 .env 并填 DEEPSEEK_API_KEY（未做）
-├─ .gitignore             .env / node_modules
+├─ .gitignore             .env / node_modules / .workbuddy/
 ├─ src/config.js          配置（读 .env：DEEPSEEK_API_KEY、MH_BASE_URL、MH_MODEL、MH_MAX_STEPS）
 ├─ src/llm.js             模型通道：fetch POST {baseUrl}/chat/completions
 ├─ src/tools.js           4 个工具（list_files / read_file / write_file / run_command）+ 路径围栏 + 危险命令黑名单；出错返回"错误：…"文本
@@ -54,18 +54,19 @@ mini-harness/
 
 ## 已验证 / 未验证
 
-- **已验证**：`npm test` 3/3 通过；`node --test orders.test.js` 1 pass 1 fail；无 key 时 CLI 给友好报错；无参数时打印 usage。
+- **已验证**：`npm test` 3/3 通过；`node --test orders.test.js` 1 pass 1 fail；无 key 时 CLI 给友好报错；无参数时打印 usage；`git init -b main` + 首次提交 `f8fdb29` 已推送（`main` ↔ `origin/main` 同步、工作区干净、`.env` 未入库）。
 - **未验证**：真实 DeepSeek 的 `chat` 与 `run`（等 `.env`）。
 - **已知坑**：`node --test` 会误跑 `workspace/orders.test.js`，所以测试脚本固定为 `node --test test/smoke.test.mjs`；`tools.js` 给子进程 env 删掉了 `NODE_TEST_CONTEXT`，否则嵌套 `node --test` 会被拒绝执行。
-- **本机现状**：`mini-harness/` 无 `.git`；git `user.name` / `user.email` 未配置。
+- **本机现状**：`mini-harness/` 已有 `.git`（`main` 跟踪 `origin/main`，remote `https://github.com/AutoShapeBot/mini-harness.git`）；git 身份**只在仓库级**配置（`AutoShapeBot` / `52325497+AutoShapeBot@users.noreply.github.com`，全局未设）；HTTPS 推送凭据已在 Windows 凭据管理器（GCM），推送无需再登录；`.env` 已生成但仍是占位 key。
 
 ## 待办（按顺序）
 
-1. 用户：确认项目名；建 GitHub 空仓（不勾 README / .gitignore / LICENSE）；复制 `.env.example` 为 `.env` 填 `DEEPSEEK_API_KEY`。
-2. 实跑 `node src/cli.js chat "…"` 与 `node src/cli.js run "运行测试，找出失败原因并修复 orders.js，然后重新运行测试确认全部通过。不要修改测试文件。"`，把 trace 贴回来复盘第一课。
-3. 做 README 里的 3 个动手改动（停不下来被步数上限兜住 / 加 `delete_file` 工具并补测试 / 改 SYSTEM_PROMPT 对比步数与 tokens）。
-4. 进入 **M2 评测脚手架**：10 道固定题 + 自动判分 + 通过率表。
-5. `git init` 与首次推送（需先设局部 git 身份；remote 等仓库建好）。
+- [x] 项目名沿用 `mini-harness`；GitHub 仓库 `AutoShapeBot/mini-harness` 已由用户建好（public，带 14 字节的 Initial commit）
+- [x] 本地 `git init -b main`、仓库级 git 身份、首次提交 `f8fdb29` 并推送到 `origin/main`（接在远端 Initial commit 之上，未 force push）；`.gitignore` 补了 `.workbuddy/`（防工作区记忆入库）
+- [ ] 用户：打开 `.env`，把 `DEEPSEEK_API_KEY=sk-在这里填你的key` 换成真实 key（别贴到聊天窗）
+- [ ] 实跑 `node src/cli.js chat "…"` 与 `node src/cli.js run "运行测试，找出失败原因并修复 orders.js，然后重新运行测试确认全部通过。不要修改测试文件。"`，把 trace 贴回来复盘第一课
+- [ ] 做 README 里的 3 个动手改动（停不下来被步数上限兜住 / 加 `delete_file` 工具并补测试 / 改 SYSTEM_PROMPT 对比步数与 tokens）
+- [ ] 进入 **M2 评测脚手架**：10 道固定题 + 自动判分 + 通过率表
 
 ## 安全边界
 
