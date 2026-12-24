@@ -1,12 +1,19 @@
 {
   "name": "mini-harness",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.2.0",
   "type": "module",
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
-    "chat": "node src/cli.js chat",
-    "run": "node src/cli.js run",
-    "test": "node --test test/smoke.test.mjs"
+    "chat": "node src/cli.ts chat",
+    "run": "node src/cli.ts run",
+    "test": "node --test test/smoke.test.ts test/arch.test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "typescript": "^5.9.3"
   }
 }

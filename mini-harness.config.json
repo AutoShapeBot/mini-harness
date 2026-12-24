@@ -1,0 +1,6 @@
+{
+  "provider": "openai",
+  "maxSteps": 12,
+  "tools": ["list_files", "read_file", "write_file", "run_command"],
+  "context": ["system", "agents_md"]
+}
