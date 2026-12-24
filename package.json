@@ -1,0 +1,12 @@
+{
+  "name": "mini-harness",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "chat": "node src/cli.js chat",
+    "run": "node src/cli.js run",
+    "test": "node --test test/smoke.test.mjs"
+  }
+}
