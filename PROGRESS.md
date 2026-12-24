@@ -1,7 +1,8 @@
 # Armature · 项目档案（PROGRESS）
 
 > 这个文件随项目目录一起走：换了工作区，先读它 + `README.md` 就能接上全部上下文。
-> 最后更新：2026-12-25 00:06
+> 路线图（Gate 0 → M2…M7 的交付物与出口标准）：`ROADMAP.md`。
+> 最后更新：2026-12-25 00:40
 
 ## 一句话
 
@@ -44,7 +45,8 @@
 ```
 mini-harness/
 ├─ README.md              教材：架构 6 原则 / 事件日志 / 配置注册 / 第一课 / 3 个动手练习 / 安全说明
-├─ PROGRESS.md            本文件
+├─ PROGRESS.md            本文件（状态 / 决策 / 待办）
+├─ ROADMAP.md             路线图：Gate 0 → M2…M7 的目标 / 交付 / 出口标准 / 全程纪律
 ├─ package.json           v0.2.0；scripts: chat / run / test / typecheck；devDeps: typescript、@types/node
 ├─ tsconfig.json          严格模式 + erasableSyntaxOnly + allowImportingTsExtensions + noEmit
 ├─ mini-harness.config.json  组合配置（provider / maxSteps / tools / context）
@@ -88,9 +90,10 @@ mini-harness/
 - [ ] 用户：打开 `.env`，把 `DEEPSEEK_API_KEY=sk-在这里填你的key` 换成真实 key（别贴到聊天窗）
 - [ ] 实跑 `node src/cli.ts chat "…"` 与 `node src/cli.ts run "运行测试，找出失败原因并修复 orders.js，然后重新运行测试确认全部通过。不要修改测试文件。"`，把 trace 贴回来复盘第一课
 - [ ] 做 README 里的 3 个动手改动（停不下来被步数上限兜住 / 加 `delete_file` 工具并补测试（会碰 contracts→executor→builtin→config→test）/ 改 `src/core/prompts.ts` 对比步数与 tokens）
-- [ ] 进入 **M2 评测脚手架**：10 道固定题 + 自动判分 + 通过率表（读事件日志 / `runtime.run` 返回值）
-- [ ] `LICENSE` 与 `package.json` 的 `license` 字段：待定（建议 MIT 或 Apache-2.0，避免 FSL 类；用户未拍板）
-- [ ] M2 之后：`eval/` 目录、M3 `ContextStage` 扩展（AGENTS.md 已有雏形 / 压缩 / 预算）、M4 可靠性、M5 Policy + 审批 + 容器 Executor、M6 HTTP+SSE server（订阅事件日志）+ 记忆、M7 接 VibeAtrium
+- [x] 路线图定稿并落盘 `ROADMAP.md`（Gate 0 → M2…M7；2026-12-25 定：LICENSE 暂不加、M2 十题由助手起草用户审）
+- [ ] 进入 **M2 评测脚手架**：`eval/tasks/` 10 题（助手起草、用户审后冻结）+ 自动判分 + runner + 通过率表（`npm run eval` / `eval:fake`；判分读事件日志 / `runtime.run` 返回值）
+- [ ] `LICENSE` 与 `package.json` 的 `license` 字段：**暂不加**（2026-12-25 用户决定，M7 前再定；届时建议 MIT / Apache-2.0，避免 FSL 类）
+- [ ] M2 之后按 `ROADMAP.md`：M3 `ContextStage` 扩展（`skills` / `compaction` / `budget`）、M4 可靠性、M5 Policy + 审批 + 容器 Executor、M6 daemon(REST+SSE) + `web/` + 记忆、M7 接校园 / VibeAtrium
 
 ## 安全边界
 
@@ -99,4 +102,4 @@ mini-harness/
 
 ## 换工作区怎么办
 
-- 把整个 `mini-harness/` 目录复制 / 移动到新工作区即可，本文件随行；新会话开场说一句："读 `mini-harness/PROGRESS.md` 和 `README.md`，我们继续"。若换了机器，`npm install` 装回两个 devDependencies 即可（运行时仍零依赖）。
+- 把整个 `mini-harness/` 目录复制 / 移动到新工作区即可，本文件随行；新会话开场说一句："读 `mini-harness/PROGRESS.md`、`ROADMAP.md` 和 `README.md`，我们继续"。若换了机器，`npm install` 装回两个 devDependencies 即可（运行时仍零依赖）。
