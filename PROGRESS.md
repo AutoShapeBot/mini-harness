@@ -84,7 +84,7 @@ mini-harness/
 ## 待办（按顺序）
 
 - [x] 项目名沿用 `mini-harness`；GitHub 仓库已建（public）；本地 `git init -b main` + 首次推送（`f8fdb29`、`69fe68f`）
-- [x] M1.5 架构底座（v0.2 / commit 待记录）：TS 原生 + 解耦模块 + 事件日志 JSONL + 配置驱动注册 + 架构守卫；6/6 测试、typecheck 通过
+- [x] M1.5 架构底座（v0.2 / `72f1273`）：TS 原生 + 解耦模块 + 事件日志 JSONL + 配置驱动注册 + 架构守卫；6/6 测试、typecheck 通过
 - [ ] 用户：打开 `.env`，把 `DEEPSEEK_API_KEY=sk-在这里填你的key` 换成真实 key（别贴到聊天窗）
 - [ ] 实跑 `node src/cli.ts chat "…"` 与 `node src/cli.ts run "运行测试，找出失败原因并修复 orders.js，然后重新运行测试确认全部通过。不要修改测试文件。"`，把 trace 贴回来复盘第一课
 - [ ] 做 README 里的 3 个动手改动（停不下来被步数上限兜住 / 加 `delete_file` 工具并补测试（会碰 contracts→executor→builtin→config→test）/ 改 `src/core/prompts.ts` 对比步数与 tokens）
